@@ -97,8 +97,8 @@ void visitLocation(ListEvidence &L);
 
 
 // SUBPROGRAM INVESTIGATION BOARD
-void addConnection(Graph &G, int idObjek1, int idObjek2);
-void removeConnection(Graph &G, int idObjek1, int idObjek2);
+void addConnection(Graph &G, ListEvidence &L, int idObjek1, int idObjek2);
+void removeConnection(Graph &G, ListEvidence &L, int idObjek1, int idObjek2);
 void displayInvestigationBoard(Graph G);
 void traceConnection(Graph &G, int idVertex);
 
