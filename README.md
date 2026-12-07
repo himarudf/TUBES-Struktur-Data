@@ -1,83 +1,131 @@
 # TUBES-Struktur-Data
 
-# Criminal Case: Investigation System
+## Criminal Case: Investigation System
 
-Program ini merupakan tugas besar mata kuliah Struktur Data yang dibuat menggunakan bahasa C++. Program ini mengadaptasi beberapa mekanisme dari permainan Criminal Case ke dalam bentuk simulasi berbasis console.
+Program ini merupakan tugas besar mata kuliah Struktur Data yang dibuat
+menggunakan bahasa C++. Program ini mengadaptasi mekanisme permainan
+*Criminal Case* ke dalam simulasi berbasis console.
 
-Dalam program ini, pemain berperan sebagai penyelidik yang bertugas mengumpulkan barang bukti, memeriksa tersangka, dan mencari hubungan antara berbagai petunjuk untuk menyelesaikan sebuah kasus.
-
-## Tentang Program
-
-Kasus yang digunakan dalam simulasi ini berjudul **The Murder at Blackwood Mansion**. Pemain dapat melakukan investigasi di beberapa lokasi, mengumpulkan barang bukti, mengelola Evidence Inventory, melihat daftar tersangka, serta menghubungkan berbagai objek melalui Investigation Board.
-
-Evidence Inventory tidak hanya digunakan untuk menyimpan barang bukti, tetapi juga menyediakan fitur untuk melihat detail, melakukan pemeriksaan, dan mengetahui status setiap barang bukti.
+Pemain berperan sebagai penyelidik dalam kasus **The Murder at Blackwood
+Mansion**. Pemain dapat mengunjungi lokasi, mengumpulkan dan memeriksa
+barang bukti, menghubungkan objek pada Investigation Board, serta
+menentukan tersangka yang dituduh.
 
 ## Struktur Data yang Digunakan
 
-- **Singly Linked List (SLL):** Digunakan untuk menyimpan dan mengelola barang bukti yang berhasil dikumpulkan, termasuk informasi detail, hasil pemeriksaan, dan statusnya.
-- **Graph:** Digunakan untuk menggambarkan hubungan antara barang bukti, tersangka, dan lokasi investigasi melalui Investigation Board dengan representasi adjacency list.
+-   **Singly Linked List (SLL):** Menyimpan barang bukti yang sudah
+    dikumpulkan. Setiap node menyimpan ID, nama, lokasi, deskripsi,
+    hasil pemeriksaan, status pemeriksaan, dan status koneksi.
+-   **Graph (Adjacency List):** Menyimpan hubungan antara Evidence,
+    Suspect, dan Location pada Investigation Board. Koneksi dibuat
+    secara dua arah.
+-   **Depth First Search (DFS):** Digunakan untuk menelusuri hubungan
+    antarobjek pada Graph.
 
-## Fitur
+## Fitur Program
 
-- Mengunjungi lokasi penyelidikan.
-- Mengumpulkan barang bukti.
-- Melihat dan mencari barang bukti.
-- Melihat detail informasi barang bukti.
-- Melakukan pemeriksaan terhadap barang bukti (Evidence Examination).
-- Melihat status pemeriksaan dan status koneksi barang bukti.
-- Melihat daftar tersangka.
-- Menghubungkan objek melalui Investigation Board.
-- Melihat perkembangan kasus.
-- Menentukan kesimpulan akhir kasus.
+### Crime Scene dan Evidence Inventory
+
+1.  **Visit Location / Collect Evidence**\
+    Mengunjungi Living Room, Kitchen, Bedroom, atau Garden, kemudian
+    mengumpulkan evidence yang tersedia di lokasi tersebut.
+2.  **Display Evidence Inventory**\
+    Menampilkan evidence yang sudah dikumpulkan beserta statusnya.
+3.  **Search Evidence by Name**\
+    Mencari evidence di Inventory berdasarkan nama.
+4.  **Display Evidence Detail**\
+    Menampilkan detail evidence berdasarkan ID, termasuk deskripsi dan
+    status.
+5.  **Examine Evidence**\
+    Memeriksa evidence yang sudah dikumpulkan dan menampilkan hasil
+    pemeriksaannya.
+
+### Investigation Board (Graph)
+
+6.  **Add Connection**\
+    Menambahkan hubungan antara dua objek pada Graph.
+7.  **Remove Connection**\
+    Menghapus hubungan antara dua objek.
+8.  **Display Investigation Board**\
+    Menampilkan seluruh vertex dan adjacency list pada Graph.
+9.  **Display Connections**\
+    Menampilkan objek yang terhubung langsung dengan vertex berdasarkan
+    ID.
+10. **Trace Connection (DFS)**\
+    Menelusuri Graph menggunakan algoritma Depth First Search mulai dari
+    vertex yang dipilih.
+
+### Case Progress dan Conclusion
+
+11. **Display Case Progress**\
+    Menampilkan jumlah evidence yang telah dikumpulkan, diperiksa, dan
+    terhubung.
+12. **Display Suspects**\
+    Menampilkan daftar tersangka beserta ID-nya.
+13. **Case Conclusion**\
+    Memasukkan ID tersangka yang dituduh dan membandingkannya dengan ID
+    pelaku yang ditentukan di program.
 
 ## Cara Menjalankan Program
 
-Pastikan compiler C++ sudah terpasang.
+Pastikan compiler C++ (g++) sudah terpasang dan dapat digunakan melalui
+terminal.
 
-1. Buka folder proyek melalui Visual Studio Code.
-2. Buka terminal pada folder proyek.
-3. Jalankan perintah berikut:
+1.  Buka folder proyek melalui Visual Studio Code.
 
-```bash
-g++ main.cpp TUBES.cpp -o CriminalCase
-```
+2.  Buka terminal pada folder proyek.
 
-4. Jalankan program:
+3.  Compile program dengan perintah:
 
-Windows:
+    ``` bash
+    g++ main.cpp TUBES.cpp -o program
+    ```
 
-```bash
-CriminalCase.exe
-```
+4.  Jalankan program.
 
-Linux:
+    **Windows PowerShell / CMD:**
 
-```bash
-./CriminalCase
-```
+    ``` powershell
+    .\program.exe
+    ```
+
+    **Linux / macOS:**
+
+    ``` bash
+    ./program
+    ```
+
+Jika proses compile tidak menampilkan error, program berhasil dibuat dan
+siap dijalankan.
 
 ## Struktur File
 
-```text
-CriminalCase/
+``` text
+TUBES-Struktur-Data/
 ├── main.cpp
-├── TUBES.h
 ├── TUBES.cpp
-└── README.md
+├── TUBES.h
+├── README.md
+└── program.exe  (file hasil compile, dapat dibuat ulang)
 ```
+
+`program.exe` merupakan hasil compile, bukan source code. File tersebut
+boleh dihapus dan dapat dibuat kembali dengan menjalankan perintah
+compile.
 
 ## Teknologi
 
-- Bahasa pemrograman: C++
-- IDE: Visual Studio Code
-- Compiler: g++
+-   Bahasa pemrograman: C++
+-   IDE: Visual Studio Code
+-   Compiler: g++
 
 ## Pengembang
 
-Dibuat oleh Kelompok 3 untuk memenuhi tugas besar mata kuliah Struktur Data.
+Dibuat oleh **Kelompok 3** untuk memenuhi tugas besar mata kuliah
+Struktur Data.
 
-Anggota kelompok:
+### Anggota Kelompok
 
-- Marco Syahin Maulana Mafau (103052500097)
-- Daffa Wishnuhimaru Majid (103052530010)
-- Faqih Ahmad Nabiyl Rifai (103052500034)
+-   Marco Syahin Maulana Mafau (103052500097)
+-   Daffa Wishnuhimaru Majid (103052530010)
+-   Faqih Ahmad Nabiyl Rifai (103052500034)
