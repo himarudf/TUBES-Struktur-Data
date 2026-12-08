@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <string>
 #include "TUBES.h"
@@ -36,10 +37,23 @@ int main() {
     int idObjek1;
     int idObjek2;
     int idVertex;
+    int idSuspect;
     int idPelakuPilihan;
 
-    // Asumsi sementara pelaku sebenarnya adalah Sarah Johnson
+    // Pelaku yang ditentukan dalam skenario kasus
     int idPelakuBenar = 102;
+
+    // PEMBUKAAN CERITA
+    cout << "====================================" << endl;
+    cout << " CRIMINAL CASE: INVESTIGATION SYSTEM" << endl;
+    cout << "====================================" << endl;
+    cout << "\nJohn Anderson ditemukan tewas" << endl;
+    cout << "di Blackwood Mansion." << endl;
+    cout << "Terdapat tiga orang tersangka dalam kasus ini." << endl;
+    cout << "\nTugas kamu adalah mengumpulkan barang bukti," << endl;
+    cout << "memeriksa evidence, mempelajari profil tersangka," << endl;
+    cout << "dan menemukan hubungan antarpetunjuk." << endl;
+    cout << "\nTemukan siapa pelaku sebenarnya!" << endl;
 
     // MENU UTAMA
     while (pilihan != 0) {
@@ -68,8 +82,10 @@ int main() {
 
         if (pilihan == 1) {
             visitLocation(L);
+
         } else if (pilihan == 2) {
             displayEvidence(L);
+
         } else if (pilihan == 3) {
             string namaEvidence;
 
@@ -78,16 +94,19 @@ int main() {
             getline(cin, namaEvidence);
 
             searchEvidenceByName(L, namaEvidence);
+
         } else if (pilihan == 4) {
             cout << "Masukkan ID evidence: ";
             cin >> idEvidence;
 
             displayEvidenceDetail(L, idEvidence);
+
         } else if (pilihan == 5) {
             cout << "Masukkan ID evidence yang ingin diperiksa: ";
             cin >> idEvidence;
 
             examineEvidence(L, idEvidence);
+
         } else if (pilihan == 6) {
             cout << "Masukkan ID objek pertama: ";
             cin >> idObjek1;
@@ -96,6 +115,7 @@ int main() {
             cin >> idObjek2;
 
             addConnection(G, L, idObjek1, idObjek2);
+
         } else if (pilihan == 7) {
             cout << "Masukkan ID objek pertama: ";
             cin >> idObjek1;
@@ -104,36 +124,48 @@ int main() {
             cin >> idObjek2;
 
             removeConnection(G, L, idObjek1, idObjek2);
+
         } else if (pilihan == 8) {
             displayInvestigationBoard(G);
+
         } else if (pilihan == 9) {
             cout << "Masukkan ID objek: ";
             cin >> idVertex;
 
             printConnections(G, idVertex);
+
         } else if (pilihan == 10) {
             cout << "Masukkan ID objek awal DFS: ";
             cin >> idVertex;
 
             traceConnection(G, idVertex);
+
         } else if (pilihan == 11) {
             displayCaseProgress(L, 8);
+
         } else if (pilihan == 12) {
             displaySuspects(G);
 
             cout << "\nMasukkan ID suspect untuk melihat detail: ";
-            cin >> idVertex;
+            cin >> idSuspect;
 
-            displaySuspectDetail(G, idVertex);
+            displaySuspectDetail(G, idSuspect);
+
         } else if (pilihan == 13) {
             displaySuspects(G);
 
             cout << "Masukkan ID suspect yang kamu tuduh: ";
             cin >> idPelakuPilihan;
 
-            caseConclusion(idPelakuPilihan, idPelakuBenar);
+            if (idPelakuPilihan >= 101 && idPelakuPilihan <= 103) {
+                caseConclusion(idPelakuPilihan, idPelakuBenar);
+            } else {
+                cout << "ID suspect tidak valid." << endl;
+            }
+
         } else if (pilihan == 0) {
             cout << "\nTerima kasih telah bermain!" << endl;
+
         } else {
             cout << "Pilihan tidak valid." << endl;
         }

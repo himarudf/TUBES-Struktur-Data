@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <string>
 #include "TUBES.h"
@@ -26,7 +27,6 @@ string getDeskripsiEvidence(int id) {
     }
 }
 
-
 string getHasilPemeriksaanEvidence(int id) {
     if (id == 1) {
         return "Pecahan kaca menunjukkan adanya perkelahian. "
@@ -35,8 +35,7 @@ string getHasilPemeriksaanEvidence(int id) {
         return "Ditemukan darah korban dan darah individu lain "
                "yang belum teridentifikasi.";
     } else if (id == 3) {
-        return "Pisau memiliki bekas darah korban, "
-               "John Anderson.";
+        return "Pisau memiliki bekas darah korban, John Anderson.";
     } else if (id == 4) {
         return "Cangkir mengandung sisa kopi dan "
                "sidik jari Michael Anderson.";
@@ -72,13 +71,13 @@ void updateStatusKoneksi(ListEvidence &L, Graph G, int id) {
 
 
 // PRIMITIVE SLL
-
 void createList(ListEvidence &L) {
     L.first = nullptr;
     L.last = nullptr;
 }
 
-addressEvidence allocateEvidence(int id, string nama, int idLocation, string namaLocation) {
+addressEvidence allocateEvidence(int id, string nama,
+                                 int idLocation, string namaLocation) {
     addressEvidence P = new Evidence;
 
     P->idEvidence = id;
@@ -174,7 +173,7 @@ void printEvidence(ListEvidence L) {
     cout << "\n===== EVIDENCE INVENTORY =====" << endl;
 
     while (P != nullptr) {
-        cout << "ID Evidence        : " << P->idEvidence << endl;
+        cout << "ID Evidence       : " << P->idEvidence << endl;
         cout << "Nama Evidence     : " << P->namaEvidence << endl;
         cout << "Lokasi            : " << P->namaLocation << endl;
 
@@ -473,7 +472,7 @@ void displayEvidenceDetail(ListEvidence L, int id) {
     }
 
     cout << "\n===== EVIDENCE DETAIL =====" << endl;
-    cout << "ID Evidence        : " << P->idEvidence << endl;
+    cout << "ID Evidence       : " << P->idEvidence << endl;
     cout << "Nama Evidence     : " << P->namaEvidence << endl;
     cout << "Lokasi            : " << P->namaLocation << endl;
     cout << "Deskripsi         : " << P->deskripsi << endl;
@@ -570,40 +569,40 @@ void visitLocation(ListEvidence &L) {
     if (idLocation == 201) {
         if (pilihanEvidence == 1) {
             collectEvidence(L, 1, "Broken Glass",
-                           201, "Living Room");
+                            201, "Living Room");
         } else if (pilihanEvidence == 2) {
             collectEvidence(L, 2, "Blood Stain",
-                           201, "Living Room");
+                            201, "Living Room");
         } else {
             cout << "Pilihan evidence tidak valid." << endl;
         }
     } else if (idLocation == 202) {
         if (pilihanEvidence == 3) {
             collectEvidence(L, 3, "Knife",
-                           202, "Kitchen");
+                            202, "Kitchen");
         } else if (pilihanEvidence == 4) {
             collectEvidence(L, 4, "Cup",
-                           202, "Kitchen");
+                            202, "Kitchen");
         } else {
             cout << "Pilihan evidence tidak valid." << endl;
         }
     } else if (idLocation == 203) {
         if (pilihanEvidence == 5) {
             collectEvidence(L, 5, "Torn Fabric",
-                           203, "Bedroom");
+                            203, "Bedroom");
         } else if (pilihanEvidence == 6) {
             collectEvidence(L, 6, "Photograph",
-                           203, "Bedroom");
+                            203, "Bedroom");
         } else {
             cout << "Pilihan evidence tidak valid." << endl;
         }
     } else if (idLocation == 204) {
         if (pilihanEvidence == 7) {
             collectEvidence(L, 7, "Footprint",
-                           204, "Garden");
+                            204, "Garden");
         } else if (pilihanEvidence == 8) {
             collectEvidence(L, 8, "Cigarette",
-                           204, "Garden");
+                            204, "Garden");
         } else {
             cout << "Pilihan evidence tidak valid." << endl;
         }
@@ -613,7 +612,7 @@ void visitLocation(ListEvidence &L) {
 
 // SUBPROGRAM INVESTIGATION BOARD
 void addConnection(Graph &G, ListEvidence &L,
-                  int idObjek1, int idObjek2) {
+                   int idObjek1, int idObjek2) {
     addressVertex V1 = searchVertex(G, idObjek1);
     addressVertex V2 = searchVertex(G, idObjek2);
 
@@ -627,6 +626,21 @@ void addConnection(Graph &G, ListEvidence &L,
         cout << "Objek tidak dapat dihubungkan dengan dirinya sendiri."
              << endl;
         return;
+    }
+
+    // Evidence harus dikumpulkan terlebih dahulu
+    if (V1->jenis == EVIDENCE) {
+        if (!isEvidenceCollected(L, idObjek1)) {
+            cout << "Evidence pertama belum dikumpulkan." << endl;
+            return;
+        }
+    }
+
+    if (V2->jenis == EVIDENCE) {
+        if (!isEvidenceCollected(L, idObjek2)) {
+            cout << "Evidence kedua belum dikumpulkan." << endl;
+            return;
+        }
     }
 
     addressEdge E = V1->firstEdge;
@@ -650,13 +664,24 @@ void addConnection(Graph &G, ListEvidence &L,
 }
 
 void removeConnection(Graph &G, ListEvidence &L,
-                     int idObjek1, int idObjek2) {
+                      int idObjek1, int idObjek2) {
     addressVertex V1 = searchVertex(G, idObjek1);
     addressVertex V2 = searchVertex(G, idObjek2);
 
     if (V1 == nullptr || V2 == nullptr) {
         cout << "Salah satu objek tidak ditemukan di Graph."
              << endl;
+        return;
+    }
+
+    addressEdge E = V1->firstEdge;
+
+    while (E != nullptr && E->idTujuan != idObjek2) {
+        E = E->next;
+    }
+
+    if (E == nullptr) {
+        cout << "Koneksi tidak ditemukan." << endl;
         return;
     }
 
@@ -735,7 +760,7 @@ void displayCaseProgress(ListEvidence L, int totalEvidence) {
 }
 
 
-// SUBPROGRAM CASE CONCLUSION
+// SUBPROGRAM SUSPECT PROFILE
 void displaySuspects(Graph G) {
     addressVertex V = G.firstVertex;
 
@@ -760,8 +785,8 @@ void displaySuspectDetail(Graph G, int id) {
     }
 
     cout << "\n===== SUSPECT DETAIL =====" << endl;
-    cout << "ID Suspect : " << V->idVertex << endl;
-    cout << "Nama       : " << V->namaObjek << endl;
+    cout << "ID Suspect    : " << V->idVertex << endl;
+    cout << "Nama          : " << V->namaObjek << endl;
 
     if (id == 101) {
         cout << "Usia          : 34 tahun" << endl;
@@ -803,6 +828,8 @@ void displaySuspectDetail(Graph G, int id) {
     cout << "------------------------------" << endl;
 }
 
+
+// SUBPROGRAM CASE CONCLUSION
 void caseConclusion(int idPilihan, int idPelakuBenar) {
     cout << "\n===== CASE CONCLUSION =====" << endl;
 
@@ -810,8 +837,8 @@ void caseConclusion(int idPilihan, int idPelakuBenar) {
         cout << "Selamat! Kamu berhasil mengungkap pelaku."
              << endl;
 
-        cout << "Kasus Murder at Blackwood Mansion berhasil diselesaikan."
-             << endl;
+        cout << "Kasus Murder at Blackwood Mansion "
+             << "berhasil diselesaikan." << endl;
     } else {
         cout << "Tuduhan kamu belum tepat." << endl;
 
