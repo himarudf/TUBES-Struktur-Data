@@ -26,23 +26,32 @@ string getDeskripsiEvidence(int id) {
     }
 }
 
+
 string getHasilPemeriksaanEvidence(int id) {
     if (id == 1) {
-        return "Pecahan kaca menunjukkan adanya perkelahian.";
+        return "Pecahan kaca menunjukkan adanya perkelahian. "
+               "Terdapat bercak darah pada pecahan kaca.";
     } else if (id == 2) {
-        return "Darah cocok dengan korban, John Anderson.";
+        return "Ditemukan darah korban dan darah individu lain "
+               "yang belum teridentifikasi.";
     } else if (id == 3) {
-        return "Pisau memiliki bekas darah korban.";
+        return "Pisau memiliki bekas darah korban, "
+               "John Anderson.";
     } else if (id == 4) {
-        return "Cangkir mengandung sisa minuman.";
+        return "Cangkir mengandung sisa kopi dan "
+               "sidik jari Michael Anderson.";
     } else if (id == 5) {
-        return "Kain robek diduga berasal dari pakaian seseorang.";
+        return "Potongan kain berwarna merah berbahan katun "
+               "diduga berasal dari bagian lengan pakaian.";
     } else if (id == 6) {
-        return "Foto menunjukkan korban bersama salah satu tersangka.";
+        return "Foto memperlihatkan korban sedang berselisih "
+               "dengan seorang wanita berpakaian merah.";
     } else if (id == 7) {
-        return "Jejak kaki mengarah ke area taman.";
+        return "Jejak sepatu berukuran 38 ditemukan "
+               "mengarah ke pintu keluar taman.";
     } else if (id == 8) {
-        return "Puntung rokok dapat menjadi petunjuk identitas.";
+        return "Puntung rokok ditemukan di taman. "
+               "Rokok tersebut bermerek Black Oak.";
     } else {
         return "Hasil pemeriksaan tidak tersedia.";
     }
@@ -740,6 +749,58 @@ void displaySuspects(Graph G) {
 
         V = V->next;
     }
+}
+
+void displaySuspectDetail(Graph G, int id) {
+    addressVertex V = searchVertex(G, id);
+
+    if (V == nullptr || V->jenis != SUSPECT) {
+        cout << "Suspect tidak ditemukan." << endl;
+        return;
+    }
+
+    cout << "\n===== SUSPECT DETAIL =====" << endl;
+    cout << "ID Suspect : " << V->idVertex << endl;
+    cout << "Nama       : " << V->namaObjek << endl;
+
+    if (id == 101) {
+        cout << "Usia          : 34 tahun" << endl;
+        cout << "Pekerjaan     : Pengusaha" << endl;
+        cout << "Hubungan      : Adik korban" << endl;
+        cout << "Pakaian       : Kemeja putih" << endl;
+        cout << "Kondisi Baju  : Tidak ada kerusakan" << endl;
+        cout << "Kondisi Fisik : Tidak ada luka" << endl;
+        cout << "Ukuran Sepatu : 43" << endl;
+        cout << "Merokok       : Tidak" << endl;
+        cout << "Alibi         : Mengaku sedang minum kopi di Living Room" << endl;
+        cout << "Motif         : Perselisihan warisan keluarga" << endl;
+
+    } else if (id == 102) {
+        cout << "Usia          : 29 tahun" << endl;
+        cout << "Pekerjaan     : Asisten pribadi" << endl;
+        cout << "Hubungan      : Asisten korban" << endl;
+        cout << "Pakaian       : Blus merah berbahan katun" << endl;
+        cout << "Kondisi Baju  : Robek pada bagian lengan" << endl;
+        cout << "Kondisi Fisik : Terdapat luka gores pada tangan" << endl;
+        cout << "Ukuran Sepatu : 38" << endl;
+        cout << "Merokok       : Tidak" << endl;
+        cout << "Alibi         : Mengaku berada di Bedroom" << endl;
+        cout << "Motif         : Konflik pekerjaan dengan korban" << endl;
+
+    } else if (id == 103) {
+        cout << "Usia          : 38 tahun" << endl;
+        cout << "Pekerjaan     : Tukang kebun" << endl;
+        cout << "Hubungan      : Pekerja Blackwood Mansion" << endl;
+        cout << "Pakaian       : Jaket cokelat" << endl;
+        cout << "Kondisi Baju  : Kotor oleh tanah" << endl;
+        cout << "Kondisi Fisik : Tidak ada luka" << endl;
+        cout << "Ukuran Sepatu : 42" << endl;
+        cout << "Merokok       : Ya, merek Black Oak" << endl;
+        cout << "Alibi         : Mengaku sedang bekerja di Garden" << endl;
+        cout << "Motif         : Perselisihan pembayaran gaji" << endl;
+    }
+
+    cout << "------------------------------" << endl;
 }
 
 void caseConclusion(int idPilihan, int idPelakuBenar) {

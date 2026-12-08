@@ -58,7 +58,7 @@ int main() {
         cout << "9. Display Connections" << endl;
         cout << "10. Trace Connection (DFS)" << endl;
         cout << "11. Display Case Progress" << endl;
-        cout << "12. Display Suspects" << endl;
+        cout << "12. Suspect Profile" << endl;
         cout << "13. Case Conclusion" << endl;
         cout << "0. Exit" << endl;
 
@@ -120,6 +120,11 @@ int main() {
             displayCaseProgress(L, 8);
         } else if (pilihan == 12) {
             displaySuspects(G);
+
+            cout << "\nMasukkan ID suspect untuk melihat detail: ";
+            cin >> idVertex;
+
+            displaySuspectDetail(G, idVertex);
         } else if (pilihan == 13) {
             displaySuspects(G);
 

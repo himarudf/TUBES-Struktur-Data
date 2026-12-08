@@ -109,6 +109,7 @@ void displayCaseProgress(ListEvidence L, int totalEvidence);
 
 // SUBPROGRAM CASE CONCLUSION
 void displaySuspects(Graph G);
+void displaySuspectDetail(Graph G, int id);
 void caseConclusion(int idPilihan, int idPelakuBenar);
 
 #endif
