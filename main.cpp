@@ -78,7 +78,7 @@ int main() {
 
         cout << "------------------------------------" << endl;
         cout << "Masukkan pilihan: ";
-        cin >> pilihan;
+        pilihan = inputAngka();
 
         if (pilihan == 1) {
             visitLocation(L);
@@ -90,38 +90,37 @@ int main() {
             string namaEvidence;
 
             cout << "Masukkan nama evidence: ";
-            cin >> ws;
             getline(cin, namaEvidence);
 
             searchEvidenceByName(L, namaEvidence);
 
         } else if (pilihan == 4) {
             cout << "Masukkan ID evidence: ";
-            cin >> idEvidence;
+            idEvidence = inputAngka();
 
             displayEvidenceDetail(L, idEvidence);
 
         } else if (pilihan == 5) {
             cout << "Masukkan ID evidence yang ingin diperiksa: ";
-            cin >> idEvidence;
+            idEvidence = inputAngka();
 
             examineEvidence(L, idEvidence);
 
         } else if (pilihan == 6) {
             cout << "Masukkan ID objek pertama: ";
-            cin >> idObjek1;
+            idObjek1 = inputAngka();
 
             cout << "Masukkan ID objek kedua: ";
-            cin >> idObjek2;
+            idObjek2 = inputAngka();
 
             addConnection(G, L, idObjek1, idObjek2);
 
         } else if (pilihan == 7) {
             cout << "Masukkan ID objek pertama: ";
-            cin >> idObjek1;
+            idObjek1 = inputAngka();
 
             cout << "Masukkan ID objek kedua: ";
-            cin >> idObjek2;
+            idObjek2 = inputAngka();
 
             removeConnection(G, L, idObjek1, idObjek2);
 
@@ -130,13 +129,13 @@ int main() {
 
         } else if (pilihan == 9) {
             cout << "Masukkan ID objek: ";
-            cin >> idVertex;
+            idVertex = inputAngka();
 
             printConnections(G, idVertex);
 
         } else if (pilihan == 10) {
             cout << "Masukkan ID objek awal DFS: ";
-            cin >> idVertex;
+            idVertex = inputAngka();
 
             traceConnection(G, idVertex);
 
@@ -147,7 +146,7 @@ int main() {
             displaySuspects(G);
 
             cout << "\nMasukkan ID suspect untuk melihat detail: ";
-            cin >> idSuspect;
+            idSuspect = inputAngka();
 
             displaySuspectDetail(G, idSuspect);
 
@@ -155,7 +154,7 @@ int main() {
             displaySuspects(G);
 
             cout << "Masukkan ID suspect yang kamu tuduh: ";
-            cin >> idPelakuPilihan;
+            idPelakuPilihan = inputAngka();
 
             if (idPelakuPilihan >= 101 && idPelakuPilihan <= 103) {
                 caseConclusion(idPelakuPilihan, idPelakuBenar);

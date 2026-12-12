@@ -55,6 +55,9 @@ struct Graph {
     addressVertex firstVertex;
 };
 
+// HELPER INPUT
+int inputAngka();
+
 // PRIMITIVE SLL
 void createList(ListEvidence &L);
 addressEvidence allocateEvidence(int id, string nama, int idLocation, string namaLocation);

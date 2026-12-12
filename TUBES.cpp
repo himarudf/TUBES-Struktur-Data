@@ -5,6 +5,35 @@
 using namespace std;
 
 // HELPER FUNCTION
+int inputAngka() {
+    string input;
+
+    while (true) {
+        if (!getline(cin, input)) {
+            return 0;
+        }
+
+        int angka = 0;
+        bool valid = input.length() > 0 && input.length() <= 9;
+        int i = 0;
+
+        while (i < input.length() && valid) {
+            if (input[i] >= '0' && input[i] <= '9') {
+                angka = angka * 10 + (input[i] - '0');
+            } else {
+                valid = false;
+            }
+            i++;
+        }
+
+        if (valid) {
+            return angka;
+        }
+
+        cout << "Input tidak valid! Masukkan angka: ";
+    }
+}
+
 string getDeskripsiEvidence(int id) {
     if (id == 1) {
         return "Pecahan kaca ditemukan di ruang tamu.";
@@ -554,7 +583,7 @@ void visitLocation(ListEvidence &L) {
     displayLocations();
 
     cout << "\nMasukkan ID lokasi yang ingin dikunjungi: ";
-    cin >> idLocation;
+    idLocation = inputAngka();
 
     if (idLocation < 201 || idLocation > 204) {
         cout << "ID lokasi tidak valid." << endl;
@@ -564,7 +593,7 @@ void visitLocation(ListEvidence &L) {
     displayAvailableEvidence(idLocation);
 
     cout << "\nMasukkan ID evidence yang ingin dikumpulkan: ";
-    cin >> pilihanEvidence;
+    pilihanEvidence = inputAngka();
 
     if (idLocation == 201) {
         if (pilihanEvidence == 1) {
