@@ -9,7 +9,9 @@ int inputAngka() {
     string input;
 
     while (true) {
-        if (!getline(cin, input)) {
+        getline(cin, input);
+
+        if (cin.fail()) {
             return 0;
         }
 
@@ -23,6 +25,7 @@ int inputAngka() {
             } else {
                 valid = false;
             }
+
             i++;
         }
 
