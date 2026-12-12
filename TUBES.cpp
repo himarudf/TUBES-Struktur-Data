@@ -869,11 +869,9 @@ void caseConclusion(int idPilihan, int idPelakuBenar) {
         cout << "Kasus Murder at Blackwood Mansion "
              << "berhasil diselesaikan." << endl;
     } else {
-        cout << "Tuduhan kamu belum tepat." << endl;
-
-        cout << "Pelaku sebenarnya memiliki ID: "
-             << idPelakuBenar << endl;
-
-        cout << "Investigasi belum berhasil." << endl;
+        cout << "Tuduhan kamu belum tepat!" << endl;
+        cout << "Coba periksa kembali barang bukti dan profil tersangka."
+             << endl;
+        cout << "Lanjutkan investigasi dan coba lagi." << endl;
     }
 }
